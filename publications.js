@@ -49,7 +49,8 @@
   var q=document.getElementById('q'),f='',rows=[].slice.call(document.querySelectorAll('#publist .pub')),bs=[].slice.call(document.querySelectorAll('[data-f]'));
   function show(){
     var w=q.value.toLowerCase().split(/\s+/).filter(Boolean),n=0;
-    rows.forEach(function(r){var s=r.textContent.toLowerCase(),ok=(!f||r.hasAttribute(f))&&w.every(function(x){return s.indexOf(x)>=0});r.hidden=!ok;r.style.display=ok?'':'none';if(ok)n++});
+    rows.forEach(function(r){var s=(r.textContent+' '+r.dataset.y).toLowerCase(),ok=(!f||r.hasAttribute(f))&&w.every(function(x){return s.indexOf(x)>=0});r.hidden=!ok;r.style.display=ok?'':'none';if(ok)n++});
+    document.querySelectorAll('.ygroup').forEach(function(g){g.hidden=![].some.call(g.querySelectorAll('.pub'),function(r){return !r.hidden})});
     document.getElementById('count').textContent=n+' / '+rows.length;
   }
   q.addEventListener('input',show);

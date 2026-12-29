@@ -277,3 +277,12 @@ html[data-current="ko"] h1,html[data-current="ko"] h2,html[data-current="ko"] h3
 .member h3{font-size:1.05rem;margin-top:12px}
 .member p{font-size:.9rem;color:var(--muted)}
 .mnote{margin:12px 0 22px;max-width:46em}
+
+/* publications grouped by year */
+.publist{gap:0}
+.ygroup{display:grid;grid-template-columns:110px 1fr;gap:0 24px;border-top:1px solid var(--border);padding:22px 0}
+.ygroup[hidden]{display:none}
+.yh{font-size:1.5rem;color:var(--accent-3);position:sticky;top:88px;align-self:start;line-height:1.2}
+.ylist{display:flex;flex-direction:column;gap:18px}
+.ylist .pub{display:block;background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+@media(max-width:560px){.ygroup{grid-template-columns:1fr;gap:12px}.yh{position:static}}
