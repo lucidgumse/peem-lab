@@ -289,3 +289,18 @@ html[data-current="ko"] h1,html[data-current="ko"] h2,html[data-current="ko"] h3
 
 .ncard .press{font-size:.88rem;color:var(--muted);margin-top:10px}
 .ncard .press a{color:#0369a1;text-decoration:underline}
+
+/* source credits and graphical abstracts */
+.credit,.toc figcaption{font-size:.78rem;color:var(--muted);line-height:1.45}
+.credit{margin-top:6px}
+.credit a,.toc figcaption a{color:#0369a1;text-decoration:underline}
+.gallery .gi{position:relative}
+.gcredit{position:absolute;left:0;right:0;bottom:0;margin:0;padding:6px 10px;font-size:.75rem;line-height:1.35;color:#fff;background:rgba(15,23,42,.78)}
+.gcredit a{color:#fff;text-decoration:underline}
+.ylist .pub:has(.toc){display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:8px 28px;align-items:start}
+.toc{margin:0}
+.toc img{display:block;width:100%;height:auto;max-height:170px;object-fit:contain;object-position:left top;background:#fff}
+.toc figcaption{margin-top:4px}
+.ylist{gap:26px}
+@media(max-width:700px){.ylist .pub:has(.toc){grid-template-columns:1fr}.toc{max-width:300px}}
+#list .note{margin-bottom:16px}
