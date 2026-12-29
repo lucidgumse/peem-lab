@@ -267,3 +267,13 @@ html[data-current="ko"] h1,html[data-current="ko"] h2,html[data-current="ko"] h3
 .dirs h3{font-size:1.2rem;margin-bottom:6px;color:#0369a1}.dirs p{color:var(--muted)}
 .brand{font-size:1.15rem!important}
 @media(max-width:900px){.flow{grid-template-columns:1fr}.dirs{grid-template-columns:1fr;gap:22px}}
+
+/* members: replace <div class="mph">..</div> with <img class="mph" src="img/NAME.jpg" alt="NAME"> */
+.pih{margin-bottom:22px}
+#pi,.mgroup{scroll-margin-top:90px}
+.mgroup{padding-top:52px}
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px;margin-top:22px;max-width:760px}
+.mph{width:100%;aspect-ratio:3/4;border-radius:14px;object-fit:cover;display:grid;place-items:center;background:var(--card-2);color:var(--muted);font:600 2rem 'Space Grotesk',sans-serif}
+.member h3{font-size:1.05rem;margin-top:12px}
+.member p{font-size:.9rem;color:var(--muted)}
+.mnote{margin:12px 0 22px;max-width:46em}
