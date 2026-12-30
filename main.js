@@ -32,6 +32,22 @@
     });
   }
 
+  // 소식 페이지: 주요 소식 / 연도별 전환
+  var sw = document.querySelector('main .switch[role="group"]');
+  if (sw) {
+    var tabs = Array.prototype.slice.call(sw.querySelectorAll('button'));
+    var pick = function (id) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('aria-controls') === id;
+        t.setAttribute('aria-pressed', String(on));
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    };
+    tabs.forEach(function (t) { t.addEventListener('click', function () { pick(t.getAttribute('aria-controls')); }); });
+    sw.hidden = false;
+    pick(location.hash === '#timeline' ? 'timeline' : 'highlights');
+  }
+
   var yr = document.getElementById('yr');
   if (yr) yr.textContent = new Date().getFullYear();
 })();

@@ -1,19 +1,19 @@
 (function(){
   /* 새 커버는 아래 배열에 한 줄만 추가하면 됩니다. */
   var COVERS=[
-    {src:"img/cover-aem-2025-30.jpg",cap:"Adv. Energy Mater. 15, 30 (2025)"},
-    {src:"img/cover-aem-2025-20.jpg",cap:"Adv. Energy Mater. 15, 20 (2025)"},
-    {src:"img/cover-aem-2024-42.jpg",cap:"Adv. Energy Mater. 14, 42 (2024)"},
-    {src:"img/cover-acsaelm-2023-11.jpg",cap:"ACS Appl. Electron. Mater. 5, 11 (2023)"},
-    {src:"img/cover-smallsci-2023-2.jpg",cap:"Small Science 3, 2 (2023)"},
-    {src:"img/cover-jmca-2023.jpg",cap:"J. Mater. Chem. A 11, 14690 (2023)"}];
+    {src:"img/cover-aem-2025-30.jpg",cap:"Adv. Energy Mater. (2025)"},
+    {src:"img/cover-aem-2025-20.jpg",cap:"Adv. Energy Mater. (2025)"},
+    {src:"img/cover-aem-2024-42.jpg",cap:"Adv. Energy Mater. (2024)"},
+    {src:"img/cover-acsaelm-2023-11.jpg",cap:"ACS Appl. Electron. Mater. (2023)"},
+    {src:"img/cover-smallsci-2023-2.jpg",cap:"Small Sci. (2023)"},
+    {src:"img/cover-jmca-2023.jpg",cap:"J. Mater. Chem. A (2023)"}];
   var track = document.getElementById('ccTrack');
   if(!track || !COVERS.length) return;
 
   function card(c){
     var d=document.createElement('div'); d.className='cc-item';
     var fig=document.createElement('figure');
-    var img=document.createElement('img'); img.src=c.src; img.alt=c.cap; 
+    var img=document.createElement('img'); img.src=c.src; img.alt=c.cap.replace("\n",", "); 
     var cap=document.createElement('figcaption'); cap.textContent=c.cap;
     fig.appendChild(img); fig.appendChild(cap); d.appendChild(fig); return d;
   }
@@ -51,7 +51,7 @@
     var w=q.value.toLowerCase().split(/\s+/).filter(Boolean),n=0;
     rows.forEach(function(r){var s=([].map.call(r.querySelectorAll('.pt,.pa,.pj'),function(x){return x.textContent}).join(' ')+' '+r.dataset.y).toLowerCase(),ok=(!f||r.hasAttribute(f))&&w.every(function(x){return s.indexOf(x)>=0});r.hidden=!ok;r.style.display=ok?'':'none';if(ok)n++});
     document.querySelectorAll('.ygroup').forEach(function(g){g.hidden=![].some.call(g.querySelectorAll('.pub'),function(r){return !r.hidden})});
-    document.getElementById('count').textContent=n+' / '+rows.length;
+    document.getElementById('count').textContent=f||w.length?n:'';
   }
   q.addEventListener('input',show);
   bs.forEach(function(b){b.addEventListener('click',function(){f=b.dataset.f;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)});show()})});
