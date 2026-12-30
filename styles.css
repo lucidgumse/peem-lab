@@ -304,3 +304,4 @@ html[data-current="ko"] h1,html[data-current="ko"] h2,html[data-current="ko"] h3
 .ylist{gap:26px}
 @media(max-width:700px){.ylist .pub:has(.toc){grid-template-columns:1fr}.toc{max-width:300px}}
 #list .note{margin-bottom:16px}
+.hero h1{font-size:clamp(1.9rem,3.7vw,2.9rem);line-height:1.12}
