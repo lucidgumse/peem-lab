@@ -455,3 +455,13 @@ header{background:#fff}
 .cvl .tp{display:block;position:relative;margin-top:3px;padding-left:15px;color:var(--text)}.cvl p>span>.tp:first-of-type{margin-top:8px}
 .cvl .tp::before{content:"";position:absolute;left:2px;top:.62em;width:4px;height:4px;border-radius:50%;background:currentColor}
 @media(max-width:430px){.semhero .badge{font-size:.78rem;padding-left:11px;padding-right:11px}}
+.metrics{display:flex;flex-wrap:wrap;gap:4px 34px;margin-top:18px}.metrics .key{font-size:1.75rem;margin-top:0}.metrics p{font-size:.95rem;color:var(--text);margin:2px 0 0}.topic .cond{font-size:.9rem;color:var(--muted);margin-top:8px}.topic .src a{color:#0b7a7a}.topic .src a:hover{text-decoration:underline}
+.topic h3{font-size:1.2rem;color:#0b7a7a;margin:0 0 8px}.topic.pair{padding-bottom:26px}.topic.sub{border-top:none;padding-top:26px}
+.argy{display:grid;grid-template-columns:2fr 3fr;gap:18px;align-items:center}.argy img{width:100%;height:auto;margin:0}.siox .duo{margin-top:10px}.siox .duo img{aspect-ratio:400/215}.argy{max-width:500px;margin:auto}@media(max-width:600px){.argy{gap:10px}}
+.msc .duo{margin-top:8px}.msc .duo img{aspect-ratio:400/235}
+/* Menu: sub-items always stacked; on phones a tap must not shift them */
+.drop{display:flex;flex-direction:column}.drop a{white-space:nowrap}
+@media(max-width:900px){.navlinks .has-drop .drop,.navlinks .has-drop:hover .drop,.navlinks .has-drop:has(:focus-visible) .drop{transform:none}.navlinks{max-height:calc(100dvh - 68px);overflow-y:auto}}
+/* Lab name in the header, a little larger (user, 2027-01-01) */
+.brand{font-size:1.35rem!important}@media(max-width:1080px){.brand{font-size:1.2rem!important}}@media(max-width:560px){.brand{font-size:1.18rem!important}}@media(max-width:350px){.brand{font-size:1.05rem!important}}
+.clcg{display:grid;grid-template-columns:0.6821fr 1.2833fr;gap:8px}.clcg svg{display:block;width:100%;height:auto}@media(max-width:600px){.clcg svg:first-child text{font-size:20px!important}.clcg svg+svg>text{font-size:21px!important}}
