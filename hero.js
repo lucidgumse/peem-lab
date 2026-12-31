@@ -23,11 +23,12 @@ const mod = (a, b) => ((a % b) + b) % b;
 const line = (pts, col, w, halo) => { if (pts.length < 2) return; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); if (halo) { g.strokeStyle = `rgba(255,255,255,${halo})`; g.lineWidth = w + 3 * u; g.stroke(); } g.strokeStyle = col; g.lineWidth = w; g.stroke(); };
 const dot = (x, y, r, col, a) => { g.beginPath(); g.arc(x, y, r + 1.6 * u, 0, 7); g.fillStyle = `rgba(255,255,255,${.85 * a})`; g.fill(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = `rgba(${col},${a})`; g.fill(); };
 
-// Electrons: continuous drift, all one way along the framework
+// Electrons: continuous drift, all one way along the framework; a dot with a minus sign, no tail
 const electrons = (T, A) => { for (const [i, o] of E.entries()) for (let m = 0; m < 3; m++) {
-  const span = o.L + 170, t = mod(T * (72 + i * 7 % 30) + (m / 3 + i * .137) * span, span), n = 12, tail = 90 * u, q = A * soft(t, 90) * soft(o.L + 80 - t, 160);
-  for (let s = 0; s < n; s++) { const a = t - tail * s / n, b = t - tail * (s + 1) / n; if (b < 0 || a > o.L) continue; const f = (1 - s / n) ** 1.6; line([at(o, a), at(o, b)], `rgba(${RGB.electron},${f * .9 * q})`, (1.2 + 2.2 * f) * u); }
-  if (t <= o.L) { const [x, y] = at(o, t); dot(x, y, 3.6 * u, RGB.electron, q); }
+  const span = o.L + 170, t = mod(T * (72 + i * 7 % 30) + (m / 3 + i * .137) * span, span), q = A * soft(t, 90) * soft(o.L - t, 90);
+  if (t > o.L) continue;
+  const [x, y] = at(o, t), r = 6 * u; dot(x, y, r, RGB.electron, q);
+  g.beginPath(); g.moveTo(x - r * .5, y); g.lineTo(x + r * .5, y); g.strokeStyle = `rgba(255,255,255,${q})`; g.lineWidth = 1.7 * u; g.stroke();
 } };
 // Ions: wait on a site, then jump to the next one; now and then a jump goes back
 const net = [0, 1, 2, 1, 2], ions = (T, A) => { const gap = 38 * Math.max(1, u * .8); for (const [i, o] of I.entries()) {
