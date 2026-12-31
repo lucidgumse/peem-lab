@@ -454,3 +454,4 @@ header{background:#fff}
 /* PI page: what was studied stands apart from where (user, 2026-12-31) */
 .cvl .tp{display:block;position:relative;margin-top:3px;padding-left:15px;color:var(--text)}.cvl p>span>.tp:first-of-type{margin-top:8px}
 .cvl .tp::before{content:"";position:absolute;left:2px;top:.62em;width:4px;height:4px;border-radius:50%;background:currentColor}
+@media(max-width:430px){.semhero .badge{font-size:.78rem;padding-left:11px;padding-right:11px}}
