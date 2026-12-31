@@ -12,6 +12,10 @@
     html.setAttribute('data-current', lang);
     html.setAttribute('lang', lang);
     if (lb) lb.textContent = (lang === 'ko') ? 'English' : '한국어';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ph-ko]'), function (q) {
+      if (!q.dataset.phEn) q.dataset.phEn = q.placeholder;
+      q.placeholder = (lang === 'ko') ? q.dataset.phKo : q.dataset.phEn;
+    });
     if (save) { try { localStorage.setItem('peem-lang', lang); } catch (e) {} }
   }
 
